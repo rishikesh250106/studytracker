@@ -1,3 +1,7 @@
+-- StudyFlow database setup as ONE statement (for editors that only run a single command).
+-- Turn OFF the "Read-only" switch, paste all of this, click Run.
+do $setup$
+begin
 -- StudyFlow database setup.
 -- Paste this WHOLE file into Supabase Dashboard > SQL Editor > New query, then click Run.
 -- It is safe to run more than once (idempotent), so re-run it any time to repair a broken setup.
@@ -17,12 +21,12 @@ create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
 set search_path = ''
-as $$
+as $fn$
 begin
   new.updated_at = now();
   return new;
 end;
-$$;
+$fn$;
 
 drop trigger if exists user_data_set_updated_at on public.user_data;
 create trigger user_data_set_updated_at
@@ -77,8 +81,7 @@ create policy "Users can delete their own StudyFlow files"
   on storage.objects for delete to authenticated
   using (bucket_id = 'studyflow-files' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
--- 5. Make the Data API pick up the new table immediately.
-notify pgrst, 'reload schema';
 
--- Check: this should return one row named user_data with rowsecurity = true.
-select tablename, rowsecurity from pg_tables where schemaname = 'public' and tablename = 'user_data';
+  perform pg_notify('pgrst', 'reload schema');
+end
+$setup$;
