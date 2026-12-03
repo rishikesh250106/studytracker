@@ -1,95 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>StudyFlow — Personal Study Tracker</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>StudyFlow — Personal Study Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-<div class="app-shell">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">S</div><div><b>StudyFlow</b><small>YOUR STUDY SPACE</small></div></div>
-  <div class="side-label">WORKSPACE</div>
-  <nav id="nav">
-    <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
-    <button class="nav-item" data-page="planner"><span>▤</span> Daily planner</button>
-    <button class="nav-item" data-page="subjects"><span>◈</span> Subjects</button>
-    <button class="nav-item" data-page="focus"><span>◷</span> Focus timer</button>
-    <button class="nav-item" data-page="notes"><span>✎</span> Notes & journal</button>
-    <button class="nav-item" data-page="analytics"><span>▥</span> Analytics</button>
-    <button class="nav-item" data-page="resources"><span>▧</span> Files & plans</button>
-    <button class="nav-item" data-page="reminders"><span>♧</span> Reminders</button>
-  </nav>
-  <div class="sidebar-bottom">
-    <div class="side-label">PERSONALISE</div>
-    <label class="field-label" for="themeSelect">Choose your style</label>
-    <select id="themeSelect" class="select"></select>
-    <div class="storage-note"><span class="status-dot"></span> Saved on this device</div>
-    <button class="text-button" id="exportBtn">↓ Export backup</button>
-    <label class="text-button import-label">↑ Import backup<input type="file" id="importInput" accept="application/json" hidden></label>
-  </div>
-</aside>
-<main class="main">
-<header class="topbar"><div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Your overview</h1></div><div class="top-actions"><button class="icon-btn" id="quickAdd" title="Quick add">＋</button><div class="avatar">S</div></div></header>
-<section class="page active" id="page-overview">
-  <div class="welcome-row"><div><div class="eyebrow">A LITTLE PROGRESS ADDS UP</div><h2 id="welcomeTitle">Make today count.</h2><p class="muted">A clear view of your learning, one day at a time.</p></div><div class="date-chip" id="dateChip"></div></div>
-  <div class="stats-grid">
-    <article class="stat-card"><div class="stat-top"><span>Study time today</span><span class="stat-icon violet">◷</span></div><strong id="todayHours">0h 0m</strong><small id="todaySessions">No sessions yet</small></article>
-    <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon green">✓</span></div><strong id="taskCount">0 / 0</strong><small>Today's progress</small></article>
-    <article class="stat-card"><div class="stat-top"><span>Active subjects</span><span class="stat-icon orange">◈</span></div><strong id="subjectCount">0</strong><small>Keep your learning balanced</small></article>
-    <article class="stat-card"><div class="stat-top"><span>Study streak</span><span class="stat-icon pink">✦</span></div><strong id="streakCount">0 days</strong><small>Days with recorded study</small></article>
-  </div>
-  <div class="content-grid">
-    <article class="panel wide"><div class="panel-head"><div><h3>Study activity</h3><p class="muted">Your study hours over the last 7 days</p></div><button class="link-button" data-goto="analytics">Full report ↗</button></div><div class="chart-wrap"><canvas id="weekChart"></canvas></div></article>
-    <article class="panel"><div class="panel-head"><div><h3>Today's plan</h3><p class="muted">Small steps, steady progress</p></div><button class="link-button" data-goto="planner">View all</button></div><div id="todayTaskList" class="compact-list"></div><button class="outline-btn full" data-goto="planner">＋ Add a task</button></article>
-    <article class="panel"><div class="panel-head"><div><h3>Subject breakdown</h3><p class="muted">Time spent today</p></div></div><div class="donut-wrap"><canvas id="subjectChart"></canvas><div id="donutCenter" class="donut-center">0h<small>today</small></div></div><div id="subjectLegend" class="legend-list"></div></article>
-    <article class="panel"><div class="panel-head"><div><h3>Coming up</h3><p class="muted">Your next reminders</p></div><button class="link-button" data-goto="reminders">Manage</button></div><div id="upcomingList" class="compact-list"></div></article>
-  </div>
-</section>
-<section class="page" id="page-planner">
- <div class="section-intro"><div><h2>Plan your day</h2><p class="muted">Add tasks, set time slots and check things off as you go.</p></div><button class="primary-btn" id="addTaskBtn">＋ Add task</button></div>
- <div class="panel"><div class="panel-head"><div><h3>Daily tasks</h3><p class="muted" id="taskDateLabel"></p></div><div class="filter-row"><input type="date" id="taskDate" class="input"></div></div><div id="taskList" class="task-list"></div></div>
- <div class="panel mt"><div class="panel-head"><div><h3>Time slots</h3><p class="muted">A simple outline for your day</p></div><button class="outline-btn" id="addSlotBtn">＋ Add time slot</button></div><div id="slotList" class="slot-list"></div></div>
-</section>
-<section class="page" id="page-subjects">
- <div class="section-intro"><div><h2>Your subjects</h2><p class="muted">Organise your learning and track time subject by subject.</p></div><button class="primary-btn" id="addSubjectBtn">＋ Add subject</button></div>
- <div id="subjectCards" class="subject-grid"></div>
-</section>
-<section class="page" id="page-focus">
- <div class="focus-layout">
-  <div class="panel focus-panel"><div class="eyebrow">DEEP WORK MODE</div><h2>Time to focus.</h2><p class="muted">Choose a subject, set a duration and begin.</p>
-   <div class="timer-ring"><svg viewBox="0 0 260 260"><circle class="ring-bg" cx="130" cy="130" r="112"></circle><circle class="ring-progress" id="timerProgress" cx="130" cy="130" r="112"></circle></svg><div class="timer-display"><strong id="timerDisplay">25:00</strong><small id="timerStatus">READY WHEN YOU ARE</small></div></div>
-   <div class="timer-controls"><label class="field-label">Study subject<select id="timerSubject" class="select"></select></label><div class="duration-row"><button class="duration active" data-min="25">25 min</button><button class="duration" data-min="45">45 min</button><button class="duration" data-min="60">60 min</button><input id="customMinutes" class="input custom-min" type="number" min="1" max="240" placeholder="Custom"></div><div class="button-row"><button class="primary-btn" id="timerStart">Start focus</button><button class="outline-btn" id="timerReset">Reset</button></div></div>
-   <p class="tiny muted center">Your session is saved when you finish or stop it.</p>
-  </div>
-  <div class="focus-side"><div class="panel"><h3>Focus tips</h3><div class="tip"><span>01</span><div><b>Pick one thing</b><p class="muted">Choose a single subject or task to work on.</p></div></div><div class="tip"><span>02</span><div><b>Put distractions away</b><p class="muted">Give yourself a quiet space for this session.</p></div></div><div class="tip"><span>03</span><div><b>Take a short break</b><p class="muted">Rest your eyes and stretch after a session.</p></div></div></div>
-  <div class="panel"><div class="panel-head"><h3>Recent sessions</h3><button class="link-button" data-goto="analytics">See analytics</button></div><div id="recentSessions" class="compact-list"></div></div></div>
- </div>
-</section>
-<section class="page" id="page-notes">
- <div class="section-intro"><div><h2>Notes & journal</h2><p class="muted">Capture what you learned, what you did and what to remember.</p></div><button class="primary-btn" id="addNoteBtn">＋ New note</button></div>
- <div class="notes-layout"><div id="noteCards" class="note-grid"></div><div class="panel note-editor"><div class="panel-head"><h3 id="noteEditorTitle">Write a note</h3><span class="muted tiny">Autosaved when you save</span></div><input id="noteTitle" class="input" placeholder="Give your note a title"><select id="noteSubject" class="select"></select><textarea id="noteBody" class="textarea" placeholder="What did you study or accomplish today?"></textarea><div class="button-row"><button class="primary-btn" id="saveNoteBtn">Save note</button><button class="outline-btn" id="clearNoteBtn">Clear</button></div></div></div>
-</section>
-<section class="page" id="page-analytics">
- <div class="section-intro"><div><h2>Your progress</h2><p class="muted">Understand where your time goes and how consistently you study.</p></div><span class="date-chip">All recorded sessions</span></div>
- <div class="stats-grid"><article class="stat-card"><span>Total study time</span><strong id="totalHours">0h</strong><small>Across all sessions</small></article><article class="stat-card"><span>This week</span><strong id="weekHours">0h</strong><small>Last 7 days</small></article><article class="stat-card"><span>Average per day</span><strong id="averageHours">0h</strong><small>Last 7 days</small></article><article class="stat-card"><span>Sessions completed</span><strong id="sessionCount">0</strong><small>Focus sessions</small></article></div>
- <div class="content-grid analytics-grid"><article class="panel wide"><div class="panel-head"><div><h3>Weekly study hours</h3><p class="muted">Daily total in hours</p></div></div><div class="chart-wrap tall"><canvas id="analyticsWeekChart"></canvas></div></article><article class="panel"><h3>Time by subject</h3><p class="muted">All-time distribution</p><div class="chart-wrap medium"><canvas id="analyticsSubjectChart"></canvas></div></article><article class="panel wide"><div class="panel-head"><h3>Recent study sessions</h3></div><div id="sessionTable" class="session-table"></div></article></div>
-</section>
-<section class="page" id="page-resources">
- <div class="section-intro"><div><h2>Plans & resources</h2><p class="muted">Keep future goals and useful study files in one place.</p></div><button class="primary-btn" id="addPlanBtn">＋ Add plan</button></div>
- <div class="resources-grid"><div class="panel"><div class="panel-head"><h3>Future plans</h3></div><div id="planList" class="compact-list"></div></div><div class="panel"><div class="panel-head"><h3>Important files</h3><label class="outline-btn upload-label">↑ Upload file<input type="file" id="fileInput" multiple hidden></label></div><p class="muted tiny">Files are kept in this browser on this device. Large files may use browser storage.</p><div id="fileList" class="file-list"></div></div></div>
-</section>
-<section class="page" id="page-reminders">
- <div class="section-intro"><div><h2>Reminders</h2><p class="muted">Set a gentle nudge for the things you don't want to forget.</p></div><button class="primary-btn" id="addReminderBtn">＋ Add reminder</button></div>
- <div class="panel"><div class="panel-head"><div><h3>Your reminders</h3><p class="muted">Keep this app open to receive in-app alerts. Browser notifications need permission.</p></div><button class="outline-btn" id="notifyPermission">Enable notifications</button></div><div id="reminderList" class="task-list"></div></div>
-</section>
-<footer>StudyFlow <span>·</span> Your progress, your pace.</footer>
-</main>
-</div>
-<div class="toast" id="toast"></div>
-<dialog id="itemDialog"><form method="dialog" id="dialogForm"><div class="dialog-head"><h3 id="dialogTitle">Add item</h3><button class="icon-btn" value="cancel">×</button></div><div id="dialogFields"></div><div class="button-row dialog-actions"><button class="outline-btn" value="cancel">Cancel</button><button class="primary-btn" id="dialogSave" value="default">Save</button></div></form></dialog>
-<script src="app.js"></script>
-</body></html>
+<link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="config.js"></script>
+</head><body>
+<section id="authScreen" class="auth-screen"><form id="authForm" class="auth-card">
+<div class="brand-mark">S</div><h1 id="authTitle">Welcome back</h1><p class="muted" id="authSub"></p>
+<div class="auth-tabs" data-auth="tabs"><button type="button" id="loginTab" class="active">Log in</button><button type="button" id="signupTab">Create account</button></div>
+<div data-auth="email"><label class="field-label" for="authEmail">Email</label><input id="authEmail" class="input" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div data-auth="password"><label class="field-label" for="authPassword">Password</label><div class="pw-wrap"><input id="authPassword" class="input" type="password" required autocomplete="current-password" placeholder="Your password"><button type="button" class="pw-toggle" id="togglePw" aria-label="Show password">Show</button></div></div>
+<div data-auth="confirm"><label class="field-label" for="authConfirm">Confirm password</label><input id="authConfirm" class="input" type="password" autocomplete="new-password" placeholder="Repeat your password"></div>
+<div class="auth-links"><button type="button" class="link-btn" id="forgotLink" data-auth="forgot">Forgot password?</button><button type="button" class="link-btn" id="backLink" data-auth="back">← Back to log in</button></div>
+<button class="primary-btn full" id="authSubmit" type="submit">Log in</button><p id="authMessage" class="auth-message" role="status" aria-live="polite"></p><small class="muted">Your data is private to your account.</small></form></section>
+<div class="app-shell hide" id="appShell">
+<aside class="sidebar"><div class="brand"><div class="brand-mark">S</div><div><b>StudyFlow</b><small>YOUR STUDY SPACE</small></div></div><div class="side-label">WORKSPACE</div><nav id="nav"><button class="nav-item active" data-page="overview">▦ Overview</button><button class="nav-item" data-page="planner">▤ Daily planner</button><button class="nav-item" data-page="subjects">◈ Subjects</button><button class="nav-item" data-page="focus">◷ Focus timer</button><button class="nav-item" data-page="notes">✎ Notes & journal</button><button class="nav-item" data-page="analytics">▥ Analytics</button><button class="nav-item" data-page="resources">▧ Files & plans</button><button class="nav-item" data-page="reminders">♧ Reminders</button></nav><div class="sidebar-bottom"><label class="field-label" for="themeSelect">Choose your style</label><select id="themeSelect" class="select"></select><div class="storage-note"><span class="status-dot"></span><span id="syncStatus">Connected to your account</span></div><button class="text-button" id="exportBtn">↓ Export backup</button><label class="text-button import-label">↑ Import backup<input type="file" id="importInput" accept="application/json" hidden></label><button class="text-button" id="logoutBtn">↪ Log out</button></div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Your overview</h1></div><div class="top-actions"><button class="icon-btn" id="quickAdd" title="Quick add">＋</button><div class="avatar" id="avatar">S</div></div></header>
+<section class="page active" id="page-overview"><div class="welcome-row"><div><div class="eyebrow">A LITTLE PROGRESS ADDS UP</div><h2>Make today count.</h2><p class="muted">A clear view of your learning, one day at a time.</p></div><div class="date-chip" id="dateChip"></div></div><div class="stats-grid"><article class="stat-card"><span>Study time today</span><strong id="todayHours">0h 0m</strong><small id="todaySessions">No sessions yet</small></article><article class="stat-card"><span>Tasks completed</span><strong id="taskCount">0 / 0</strong><small>Today's progress</small></article><article class="stat-card"><span>Active subjects</span><strong id="subjectCount">0</strong><small>Keep learning balanced</small></article><article class="stat-card"><span>Study streak</span><strong id="streakCount">0 days</strong><small>Days with recorded study</small></article></div><div class="content-grid"><article class="panel wide"><h3>Study activity</h3><p class="muted">Your study hours over the last 7 days</p><div class="chart-wrap"><canvas id="weekChart"></canvas></div></article><article class="panel"><h3>Today's plan</h3><div id="todayTaskList" class="compact-list"></div><button class="outline-btn full" data-goto="planner">＋ Add a task</button></article><article class="panel"><h3>Subject breakdown</h3><div class="donut-wrap"><canvas id="subjectChart"></canvas></div><div id="subjectLegend" class="legend-list"></div></article><article class="panel"><h3>Coming up</h3><div id="upcomingList" class="compact-list"></div></article></div></section>
+<section class="page" id="page-planner"><div class="section-intro"><div><h2>Plan your day</h2><p class="muted">Add tasks, set time slots and check things off.</p></div><button class="primary-btn" id="addTaskBtn">＋ Add task</button></div><div class="panel"><div class="panel-head"><h3>Daily tasks</h3><input type="date" id="taskDate" class="input"></div><div id="taskList" class="task-list"></div></div><div class="panel mt"><div class="panel-head"><h3>Time slots</h3><button class="outline-btn" id="addSlotBtn">＋ Add time slot</button></div><div id="slotList" class="slot-list"></div></div></section>
+<section class="page" id="page-subjects"><div class="section-intro"><div><h2>Your subjects</h2><p class="muted">Organise learning and track time subject by subject.</p></div><button class="primary-btn" id="addSubjectBtn">＋ Add subject</button></div><div id="subjectCards" class="subject-grid"></div></section>
+<section class="page" id="page-focus"><div class="focus-layout"><div class="panel focus-panel"><div class="eyebrow">DEEP WORK MODE</div><h2>Time to focus.</h2><p class="muted">Choose a subject, set a duration and begin.</p><div class="timer-ring"><svg viewBox="0 0 260 260"><circle class="ring-bg" cx="130" cy="130" r="112"></circle><circle class="ring-progress" id="timerProgress" cx="130" cy="130" r="112"></circle></svg><div class="timer-display"><strong id="timerDisplay">25:00</strong><small id="timerStatus">READY WHEN YOU ARE</small></div></div><div class="timer-controls"><label class="field-label">Study subject<select id="timerSubject" class="select"></select></label><div class="duration-row"><button class="duration active" data-min="25">25 min</button><button class="duration" data-min="45">45 min</button><button class="duration" data-min="60">60 min</button><input id="customMinutes" class="input custom-min" type="number" min="1" max="240" placeholder="Custom"></div><div class="button-row"><button class="primary-btn" id="timerStart">Start focus</button><button class="outline-btn" id="timerReset">Reset</button></div></div><p class="tiny muted">Your session is saved when you finish or stop it.</p></div><div class="panel"><h3>Recent sessions</h3><div id="recentSessions" class="compact-list"></div></div></div></section>
+<section class="page" id="page-notes"><div class="section-intro"><div><h2>Notes & journal</h2><p class="muted">Capture what you learned and what to remember.</p></div><button class="primary-btn" id="addNoteBtn">＋ New note</button></div><div class="notes-layout"><div id="noteCards" class="note-grid"></div><div class="panel note-editor"><h3 id="noteEditorTitle">Write a note</h3><input id="noteTitle" class="input" placeholder="Give your note a title"><select id="noteSubject" class="select"></select><textarea id="noteBody" class="textarea" placeholder="What did you study today?"></textarea><div class="button-row"><button class="primary-btn" id="saveNoteBtn">Save note</button><button class="outline-btn" id="clearNoteBtn">Clear</button></div></div></div></section>
+<section class="page" id="page-analytics"><div class="section-intro"><div><h2>Your progress</h2><p class="muted">Understand where your time goes.</p></div></div><div class="stats-grid"><article class="stat-card"><span>Total study time</span><strong id="totalHours">0h</strong></article><article class="stat-card"><span>This week</span><strong id="weekHours">0h</strong></article><article class="stat-card"><span>Average per day</span><strong id="averageHours">0h</strong></article><article class="stat-card"><span>Sessions completed</span><strong id="sessionCount">0</strong></article></div><div class="content-grid analytics-grid"><article class="panel wide"><h3>Weekly study hours</h3><div class="chart-wrap tall"><canvas id="analyticsWeekChart"></canvas></div></article><article class="panel"><h3>Time by subject</h3><div class="chart-wrap medium"><canvas id="analyticsSubjectChart"></canvas></div></article><article class="panel wide"><h3>Recent study sessions</h3><div id="sessionTable" class="session-table"></div></article></div></section>
+<section class="page" id="page-resources"><div class="section-intro"><div><h2>Plans & resources</h2><p class="muted">Keep future goals and useful files together.</p></div><button class="primary-btn" id="addPlanBtn">＋ Add plan</button></div><div class="resources-grid"><div class="panel"><h3>Future plans</h3><div id="planList" class="compact-list"></div></div><div class="panel"><div class="panel-head"><h3>Important files</h3><label class="outline-btn upload-label">↑ Upload<input type="file" id="fileInput" multiple hidden></label></div><p class="muted tiny">Private cloud files, up to 8 MB each.</p><div id="fileList" class="file-list"></div></div></div></section>
+<section class="page" id="page-reminders"><div class="section-intro"><div><h2>Reminders</h2><p class="muted">Set a gentle nudge for important things.</p></div><button class="primary-btn" id="addReminderBtn">＋ Add reminder</button></div><div class="panel"><div class="panel-head"><h3>Your reminders</h3><button class="outline-btn" id="notifyPermission">Enable notifications</button></div><div id="reminderList" class="task-list"></div></div></section><footer>StudyFlow · Your progress, your pace.</footer></main></div>
+<div class="toast" id="toast"></div><dialog id="itemDialog"><form method="dialog" id="dialogForm"><div class="dialog-head"><h3 id="dialogTitle">Add item</h3><button class="icon-btn" value="cancel" formnovalidate type="submit" aria-label="Close">×</button></div><div id="dialogFields"></div><div class="button-row dialog-actions"><button class="outline-btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="primary-btn" id="dialogSave" value="default">Save</button></div></form></dialog>
+<script type="module" src="app.js"></script></body></html>

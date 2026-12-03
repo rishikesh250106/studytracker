@@ -1,1 +1,8 @@
 .DS_Store
+node_modules/
+dist/
+.env
+.env.*
+.vercel
+# Local Supabase values (the deployed site gets them from Vercel env vars)
+config.js
